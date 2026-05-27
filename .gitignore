@@ -1,0 +1,48 @@
+# Rust build artifacts
+target/
+
+# IDE / Editor files
+.vscode/
+
+# Secrets & Environment Variables
+.env
+
+# Временные файлы
+tmp.*
+*.tmp
+
+# Логи
+logs/
+*.log
+.kilo/logs/
+.agy/logs/
+__pycache__/
+**/__pycache__/
+.pytest_cache/
+
+# Папки "локальной корзины"
+**/-/
+
+# Gitignored working area
+**/.sensitive/
+
+# Machine-local agent environment context
+.agents/local/
+
+# Antigravity / Gemini CLI / Codex
+.antigravitycli/
+.agy/
+.gemini/
+.codex/
+
+# Markdown ipynb блокноты Разраба (промпты Архитектору / заметки / etc.)
+.prompts/
+
+# Project configuration rules (T003)
+config/*.local.toml
+config/*.local.ps1
+config/*.local.env
+scripts/windows/*.local.ps1
+scripts/windows/*.local.vbs
+scripts/ubuntu/*.local.sh
+scripts/ubuntu/*.local.env

@@ -1,0 +1,15 @@
+# Конфигурация для Ubuntu Layout Helper API
+# Скопируйте этот файл в ubuntu-layout-helper.local.toml и укажите реальные параметры.
+
+[server]
+# Адрес и порт для запуска API-сервера
+host = "<helper-host>"
+port = 8765
+# Ожидаемый токен авторизации (Bearer <dev-token>)
+token = "<dev-token>"
+
+[logging]
+# Директория для записи логов
+log_dir = "<log-dir>"
+# Уровень логирования (trace, debug, info, warn, error)
+log_level = "info"

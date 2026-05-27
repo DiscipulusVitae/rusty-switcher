@@ -1,0 +1,13 @@
+[Unit]
+Description=Ubuntu Layout Helper API Service
+After=graphical-session.target
+
+[Service]
+Type=simple
+# Путь вычисляется при установке. В шаблоне используются плейсхолдеры.
+ExecStart=<target-binary-path> --config <target-config-path>
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

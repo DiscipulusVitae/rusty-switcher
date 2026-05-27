@@ -1,0 +1,39 @@
+# Конфигурация для локального демона Windows (rusty-win-local)
+# Скопируйте этот файл в rusty-win-local.local.toml и укажите реальные параметры.
+
+[daemon]
+# Разрешить переключение раскладки по одиночному нажатию Left Ctrl (по умолчанию false)
+enable_lctrl_toggle = true
+# Метод копирования (ctrl-c, ctrl-insert, both. По умолчанию ctrl-c)
+# copy_method = "ctrl-c"
+# Способ ввода при автозамене (unicode, physical. По умолчанию unicode)
+# typed_retype = "unicode"
+# Включить буфер ввода (по умолчанию false)
+# typed_buffer = true
+# Включить обработку активных действий (по умолчанию false)
+# actions = true
+# Включить диагностику копирования (по умолчанию false)
+# copy_probe = true
+# Включить диагностику предыдущего слова (по умолчанию false)
+# previous_word = true
+# Включить перенос слова для ноутбуков (по умолчанию false)
+# notebook_break = true
+# Включить логирование вводимого текста (по умолчанию false)
+# typed_text = true
+
+# Директория для записи логов
+log_dir = "logs"
+# Уровень логирования (trace, debug, info, warn, error)
+log_level = "info"
+
+[security]
+# Разрешенные процессы (по умолчанию "code.exe")
+# targets = ["code.exe"] # или allowlist
+allowlist = ["*"]
+
+# Список процессов, в которых перехват ввода и переключение раскладки запрещены.
+# Клиент RDP (mstsc.exe) должен быть здесь для предотвращения конфликтов с RDP-профилем.
+# Credential UI не добавлять: окно ввода RDP-реквизитов должно обрабатываться local-профилем.
+denylist = [
+    "mstsc.exe"
+]

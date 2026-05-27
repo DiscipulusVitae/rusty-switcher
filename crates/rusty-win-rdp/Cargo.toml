@@ -1,0 +1,22 @@
+[package]
+name = "rusty-win-rdp"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+rusty-switcher-core = { path = "../rusty-switcher-core" }
+anyhow = "1.0"
+ctrlc = "3.5"
+serde = { version = "1.0", features = ["derive"] }
+toml = "0.8"
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_System_DataExchange",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_Threading",
+    "Win32_UI_Input",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+] }

@@ -1,0 +1,24 @@
+# Конфигурация для RDP-демона (rusty-win-rdp)
+# Скопируйте этот файл в rusty-win-rdp.local.toml и укажите реальные параметры.
+
+[helper]
+# Вы можете указать полный URL:
+# url = "http://localhost:8765"
+# Либо отдельно хост и порт:
+host = "localhost"
+port = 8765
+# Токен авторизации для API хелпера (переопределяется через RUSTY_WIN_RDP_LAYOUT_HELPER_TOKEN)
+token = "<dev-token>"
+# Таймаут запросов к хелперу в миллисекундах (по умолчанию 500)
+timeout_ms = 500
+
+[daemon]
+# Разрешить переключение раскладки по одиночному нажатию Left Ctrl.
+# По умолчанию включено. Для отключения установите в false.
+enable_lctrl_toggle = true
+# Дополнительный паттерн для проверки заголовка RDP-окна (mstsc.exe)
+# title_extra = " (@work)"
+# Директория для записи логов
+log_dir = "logs"
+# Уровень логирования (trace, debug, info, warn, error)
+log_level = "info"

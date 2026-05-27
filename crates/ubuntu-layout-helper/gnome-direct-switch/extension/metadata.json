@@ -1,0 +1,6 @@
+{
+  "name": "GNOME Direct Input Source Switch",
+  "description": "Expose a small D-Bus API for switching GNOME input sources without the interactive switcher.",
+  "uuid": "gnome-direct-input-source-switch@rusty-switcher.local",
+  "shell-version": ["50"]
+}
