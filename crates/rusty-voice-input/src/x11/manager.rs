@@ -1029,8 +1029,9 @@ impl ManagerRunner {
             .map_err(|e| X11ClipboardError::Connection(e.to_string()))?;
 
         let mut target_atoms = Vec::new();
-        for chunk in targets_prop.value.chunks_exact(4) {
-            let atom = Atom::from(u32::from_ne_bytes(chunk.try_into().unwrap()));
+        let (chunks, _) = targets_prop.value.as_chunks::<4>();
+        for chunk in chunks {
+            let atom = Atom::from(u32::from_ne_bytes(*chunk));
             target_atoms.push(atom);
         }
 
