@@ -36,7 +36,7 @@ if [ -z "${HELPER_BINARY}" ]; then
     echo "[ERROR] Исполняемый файл ${BINARY_NAME} не найден!"
     echo "Пожалуйста, соберите проект с помощью:"
     echo "  cargo build -p ubuntu-layout-helper --release"
-    echo "или запустите шаг миграции T006 для переноса runtime-кода."
+    echo "или выполните отдельный шаг переноса runtime-кода, если он нужен вашей установке."
     exit 1
 fi
 

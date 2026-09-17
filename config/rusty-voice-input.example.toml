@@ -1,0 +1,28 @@
+# Rusty Voice example configuration.
+# Keep the API key in the environment or a user-owned 0600 environment file.
+# Apply changes with: systemctl --user restart rusty-voice-input.service
+
+[transcription]
+# Gemini Live transcription mode: SMART or VERBATIM.
+mode = "SMART"
+# Optional domain vocabulary. The runtime sends this list exactly as configured.
+vocabulary = ["Rusty", "Cargo", "Wayland", "GNOME"]
+# Context-aware processing is enabled by default and falls back conservatively.
+context_postprocessing = true
+
+[hotkey]
+# Short press latches; holding beyond this threshold records until release.
+hold_threshold_ms = 350
+
+[target]
+# Set this to the exact executable allowed for the X11/XWayland target.
+allowed_executable = "/usr/bin/your-editor"
+# Delay before restoring the preserved clipboard after insertion.
+paste_settle_ms = 200
+
+[ibus]
+# Native Wayland delivery is opt-in and requires a configured IBus helper.
+enabled = false
+engine_name = "rusty-voice-delivery"
+restore_engine = "xkb:us::eng"
+settle_ms = 50

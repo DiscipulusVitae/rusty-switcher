@@ -42,7 +42,7 @@ if ($null -eq $DaemonBinary) {
     Write-Host "[ERROR] Бинарный файл $BinaryName не найден!" -ForegroundColor Red
     Write-Host "Пожалуйста, соберите проект с помощью:" -ForegroundColor Yellow
     Write-Host "  cargo build -p rusty-win-local --release" -ForegroundColor Yellow
-    Write-Host "или запустите шаг миграции T005 для переноса runtime-кода." -ForegroundColor Yellow
+    Write-Host "или выполните отдельный шаг переноса runtime-кода, если он нужен вашей установке." -ForegroundColor Yellow
     Exit 1
 }
 

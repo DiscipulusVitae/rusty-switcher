@@ -106,7 +106,7 @@ Get-Process -Name rusty-win-rdp   -ErrorAction SilentlyContinue | Format-Table I
 В столбце `Path` ожидается `<setup-repo>\target\release\...`. Старые пути найдёте через:
 
 ```powershell
-rg -n "C:\\Users\\D|Legion-Y7000|192\\.168\\.|dev-token" <setup-repo>\scripts\windows
+rg -n "C:\\Users\\<developer>|<machine-name>|192\\.168\\.|<dev-token>" <setup-repo>\scripts\windows
 # Должен вернуть пустой результат.
 ```
 

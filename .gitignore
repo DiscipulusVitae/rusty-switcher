@@ -38,7 +38,11 @@ __pycache__/
 # Markdown ipynb блокноты Разраба (промпты Архитектору / заметки / etc.)
 .prompts/
 
-# Project configuration rules (T003)
+# Internal campaign/runtime material is never part of the public tree.
+tasks/
+.agent-wrappers/
+
+# Project-local configuration rules
 config/*.local.toml
 config/*.local.ps1
 config/*.local.env

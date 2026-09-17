@@ -5,4 +5,5 @@ members = [
     "crates/rusty-win-rdp",
     "crates/rusty-win-local",
     "crates/ubuntu-layout-helper",
+    "crates/rusty-voice-input",
 ]

@@ -1,80 +1,25 @@
-# Rusty Switcher
+# Rusty Switcher product context
 
-Date: 2026-05-03
+Rusty Switcher started as a personally used keyboard, layout, window, and clipboard workflow utility. The public v2 slice makes the later Rusty Voice direction visible without importing the private repository’s operational history.
 
-Rusty Switcher is the umbrella project name for the Rust-based keyboard layout
-switcher.
+## Current Rusty Voice path
 
-## Product Lines
+```text
+hotkey/audio -> Gemini Live -> target resolution and revalidation
+             -> optional focused-text context -> fragment postprocessing
+             -> X11/XWayland insertion or native Wayland IBus commit
+```
 
-### RDP-Ubuntu
+The safety boundary is part of the product: focus can change during an operation, process identity can be unavailable, text insertion has Unicode and clipboard semantics, and input-method/compositor support is not uniform. Rusty Voice therefore prefers a structural rejection to an unverified insertion.
 
-Purpose:
+## Earlier line
 
-- make Windows-side `Break` / `Shift+Break` / `Alt+Break` work inside Ubuntu
-  over RDP;
-- support clean `Left Ctrl` as RDP layout toggle;
-- keep Windows input detection on Windows;
-- use the Ubuntu layout helper to set/toggle GNOME input sources via the D-Bus API.
+The Windows/RDP crates show the preceding product line: separate RDP and local daemons, a shared pure transformation core, and a GNOME layout helper. They remain separate because the RDP boundary and local Windows hooks have different failure modes.
 
-Main components:
+## Current limitations
 
-- `rusty-win-rdp`: Windows daemon for the RDP-Ubuntu path;
-- `ubuntu-layout-helper`: Ubuntu Rust helper API;
-- GNOME Shell extension: in-process adapter to GNOME input-source APIs.
-
-Status:
-
-- Break-family actions passed manual tests;
-- clean `Left Ctrl` toggle integration is verified and enabled by default;
-- helper path is implemented;
-- `KEYEVENTF_UNICODE` is not a viable replacement backend for Cyrillic in
-  Ubuntu/RDP;
-- do not run conflicting keyboard hook clients at the same time as the Rust RDP daemon.
-
-### Windows Local
-
-Purpose:
-
-- provide enough keyboard layout switching features for daily Windows-side work while the
-  Ubuntu migration is still in progress;
-- keep RDP excluded so local experiments do not break the production-candidate
-  RDP workflow.
-
-Main component:
-
-- `rusty-win-local`: Windows local daemon.
-
-Status:
-
-- current daily-use candidate is usable in VS Code, Chrome, and Telegram;
-- `Break`: typed-buffer erase/retype backend;
-- `Shift+Break`: guarded selected-text clipboard backend;
-- clean `Left Ctrl`: local EN/RU layout toggle;
-- `Alt+Break`: best-effort only, not production-critical.
-
-Known local issues:
-
-- Notepad `Break` visibly paints/retypes strangely; user accepts this for now;
-- Notepad and Win+R `Alt+Break` are explicitly skipped;
-- universal `Alt+Break` needs a separate focused probe if it becomes important.
-
-## Current Coordination Problem
-
-There are now two Rusty Switcher branches of behavior:
-
-- RDP-Ubuntu branch;
-- Windows-local branch.
-
-Next work should evaluate whether to:
-
-- merge them into one binary with explicit profiles/config;
-- keep separate binaries but share modules;
-- keep separate crates and only standardize runbooks/config conventions.
-
-The evaluation must prioritize conflict-free operation:
-
-- never target `mstsc.exe` from Windows-local mode;
-- never run conflicting keyboard hook clients together with Rust daemons during tests;
-- avoid global hook behavior that breaks normal shortcuts in unrelated apps;
-- keep rollback commands obvious.
+- Gemini Live is the visible production provider path.
+- Native Wayland delivery is supported only for proven target/IBus conditions, not universally.
+- X11/XWayland insertion is host-sensitive and includes clipboard timing concerns.
+- PipeWire, evdev, AT-SPI, D-Bus, X11, IBus, and compositor behavior require manual desktop evidence.
+- This repository is a reviewer-ready portfolio artifact, not a general-purpose end-user application.
